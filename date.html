@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание мероприятия — Planora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <img class="brand-mark" src="images/logo.png" alt="">
+            <span class="logo-text">
+                <span class="logo-name">Planora</span>
+                <span class="logo-caption">YOUR EVENT PLANNER</span>
+            </span>
+        </a>
+
+        <nav>
+            <a href="index.html">Главная</a>
+
+            <div class="dropdown">
+                <a href="catalog.html">Услуги ▾</a>
+
+                <div class="dropdown-content">
+                    <a href="venues.html">Площадки</a>
+                    <a href="photographers.html">Фотографы</a>
+                    <a href="decor.html">Декор</a>
+                    <a href="cakes.html">Торты</a>
+                    <a href="hosts.html">Ведущие</a>
+                </div>
+            </div>
+
+            <a href="how.html">Как это работает</a>
+            <a href="about.html">О проекте</a>
+            <a href="project.html" class="nav-project">Мой проект</a>
+        </nav>
+
+    </header>
+    <main class="wizard">
+        <section class="wizard-step" id="step1">
+            <div class="page-title">
+                <p class="subtitle">ШАГ 1 ИЗ 5</p>
+                <h1>Какое мероприятие планируем?</h1>
+            </div>
+            <form class="form-card" action="#step1">
+
+                <label for="username">Ваше имя</label>
+
+                <input type="text" id="username" name="username" placeholder="Как к вам обращаться?" minlength="2"
+                    maxlength="40" pattern="[\p{L}\s\-]+" title="Введите имя без цифр и специальных символов" required>
+
+                <label for="event">Тип мероприятия</label>
+                <select id="event" required>
+                    <option value="" selected disabled>Выберите вариант</option>
+                    <option value="birthday">День рождения</option>
+                    <option value="wedding">Свадьба</option>
+                    <option value="graduation">Выпускной</option>
+                    <option value="corporate">Корпоратив</option>
+                    <option value="other">Другое</option>
+                </select><label for="city">Город</label>
+                <select id="city" required>
+                    <option value="" selected disabled>Выберите вариант</option>
+                    <option value="Астана">Астана</option>
+                    <option value="Алматы">Алматы</option>
+                    <option value="Шымкент">Шымкент</option>
+                    <option value="Талдыкорган">Талдыкорган</option>
+                    <option value="Тараз">Тараз</option>
+                    <option value="Караганда">Караганда</option>
+                </select><label for="event-date">Дата мероприятия</label><input id="event-date" type="date"
+                    required><label for="guests">Количество гостей</label><input id="guests" type="text"
+                    inputmode="numeric" pattern="[1-9][0-9]*" title="Введите положительное целое число цифрами" required
+                    placeholder="Например, 30">
+                <div class="step-links"><a class="back-button" href="index.html">← Назад</a><button
+                        class="btn check-button" type="submit">Далее →</button><a class="btn next-link"
+                        href="#step2">Далее →</a></div>
+            </form>
+        </section>
+        <section class="wizard-step" id="step2">
+            <div class="page-title">
+                <p class="subtitle">ШАГ 2 ИЗ 5</p>
+                <h1>Ваш бюджет</h1>
+            </div>
+            <form class="form-card" action="#step2">
+                <label for="budget">Предполагаемый бюджет (₸)</label><input id="budget" type="text" inputmode="numeric"
+                    pattern="[5-9][0-9]{3}|[1-9][0-9]{4,}" title="Введите целое число от 5000 тенге, только цифры"
+                    required placeholder="От 5000 ₸">
+                <p class="field-hint">Минимум 5 000 ₸. Вводите только цифры, без пробелов.</p>
+                <div class="step-links"><a class="back-button" href="#step1">← Назад</a><button class="btn check-button"
+                        type="submit">Далее →</button><a class="btn next-link" href="#step3">Далее →</a></div>
+            </form>
+        </section>
+        <section class="wizard-step" id="step3">
+            <div class="page-title">
+                <p class="subtitle">ШАГ 3 ИЗ 5</p>
+                <h1>Выберите стиль</h1>
+            </div>
+            <form class="form-card" action="#step3">
+                <label for="event-style">Стиль оформления</label>
+                <select id="event-style" required>
+                    <option value="" selected disabled>Выберите вариант</option>
+                    <option value="Elegant — элегантный">Elegant — элегантный</option>
+                    <option value="Minimal — минималистичный">Minimal — минималистичный</option>
+                    <option value="Classic — классический">Classic — классический</option>
+                    <option value="Modern — современный">Modern — современный</option>
+                    <option value="Romantic — романтичный">Romantic — романтичный</option>
+                    <option value="Другое">Другое</option>
+                </select><label for="colors">Цветовая гамма</label>
+                <select id="colors" required>
+                    <option value="" selected disabled>Выберите вариант</option>
+                    <option value="Бежевый и белый">Бежевый и белый</option>
+                    <option value="Бордовый и золотой">Бордовый и золотой</option>
+                    <option value="Розовый и белый">Розовый и белый</option>
+                    <option value="Зелёный и кремовый">Зелёный и кремовый</option>
+                    <option value="Другое">Другое</option>
+                </select>
+                <div class="step-links"><a class="back-button" href="#step2">← Назад</a><button class="btn check-button"
+                        type="submit">Далее →</button><a class="btn next-link" href="#step4">Далее →</a></div>
+            </form>
+        </section>
+        <section class="wizard-step" id="step4">
+            <div class="page-title">
+                <p class="subtitle">ШАГ 4 ИЗ 5</p>
+                <h1>Ваши пожелания</h1>
+            </div>
+            <form class="form-card" action="#step4">
+                <label for="wishes">Что вы хотите добавить?</label><textarea id="wishes" rows="5"
+                    placeholder="Например: цветы, фотозона. Если пожеланий нет, оставьте поле пустым."></textarea>
+                <div class="step-links"><a class="back-button" href="#step3">← Назад</a><button class="btn check-button"
+                        type="submit">Получить результат</button><a class="btn next-link" href="#step5">Получить
+                        результат</a></div>
+            </form>
+        </section>
+        <section class="wizard-step" id="step5">
+            <div class="page-title">
+                <p class="subtitle">ШАГ 5 ИЗ 5</p>
+                <h1>Ваше мероприятие готово!</h1>
+                <p>Ваши параметры и пример стоимости услуг</p>
+            </div>
+            <div class="content result-intro">
+                <div class="project-info">
+                    <h2>Ваш план мероприятия</h2>
+                    <div class="event-preview preview-birthday"><img src="images/birthdey.jpeg" alt="День рождения">
+                        <h3>День рождения</h3>
+                    </div>
+                    <div class="event-preview preview-wedding"><img src="images/weding.jpeg" alt="Свадьба">
+                        <h3>Свадьба</h3>
+                    </div>
+                    <div class="event-preview preview-graduation"><img src="images/graduation.jpeg" alt="Выпускной">
+                        <h3>Выпускной</h3>
+                    </div>
+                    <div class="event-preview preview-corporate"><img src="images/corparotiv.jpeg" alt="Корпоратив">
+                        <h3>Корпоратив</h3>
+                    </div>
+                    <div class="event-preview preview-other"><img src="images/drugoe.jpeg" alt="Другое">
+                        <h3>Другое</h3>
+                    </div>
+                    <p>Ниже показаны ваши введённые данные. Их можно изменить. Услуги и цены приведены для примера.</p>
+                </div>
+            </div>
+            <div class="content result-services">
+                <div class="project-info">
+                    <h2>Рекомендуемые услуги</h2>
+                    <p>Листайте карточки вправо →</p>
+                    <div class="service-gallery" tabindex="0" aria-label="Галерея услуг"><a class="gallery-card"
+                            href="venues.html"><img src="images/venue.jpeg" alt="Площадка">
+                            <h3>Площадка</h3>
+                            <p>250 000 ₸</p>
+                        </a><a class="gallery-card" href="photographers.html"><img src="images/photographe.jpeg"
+                                alt="Фотограф">
+                            <h3>Фотограф</h3>
+                            <p>60 000 ₸</p>
+                        </a><a class="gallery-card" href="decor.html"><img src="images/decor.jpeg" alt="Декор">
+                            <h3>Декор</h3>
+                            <p>80 000 ₸</p>
+                        </a><a class="gallery-card" href="cakes.html"><img src="images/cake.jpeg" alt="Торт">
+                            <h3>Торт</h3>
+                            <p>18 000 ₸</p>
+                        </a><a class="gallery-card" href="hosts.html"><img src="images/vedushei.jpeg" alt="Ведущий">
+                            <h3>Ведущий</h3>
+                            <p>100 000 ₸</p>
+                        </a></div>
+                    <h2>Примерная стоимость: 508 000 ₸</h2>
+                </div>
+                <div class="step-links"><a class="back-button" href="#step4">← Назад</a><a class="btn"
+                        href="index.html">На главную</a></div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <a href="index.html" class="footer-logo"><img class="brand-mark" src="images/logo.png" alt=""> Planora</a>
+        <p>Планируйте. Создавайте. Наслаждайтесь.</p>
+        <p>© 2026 Planora</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

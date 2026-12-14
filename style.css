@@ -1,0 +1,1142 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --burgundy: #722B3A;
+    --dark-burgundy: #54202C;
+    --rose: #B68A85;
+    --cream: #FAF8F5;
+    --beige: #F0E6E0;
+    --text: #302321;
+    --muted: #827B77;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+/* ШАПКА И ЛОГОТИП */
+
+.header {
+    background: var(--cream);
+    min-height: 78px;
+    padding: 10px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee5df;
+    gap: 25px;
+    position: relative;
+    z-index: 20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.logo-star {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    color: var(--burgundy);
+    line-height: 1;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-name {
+    letter-spacing: -1px;
+}
+
+.logo-caption {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 2px;
+}
+
+/* НАВИГАЦИЯ */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    font-size: 13px;
+}
+
+nav > a,
+.dropdown > a {
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #A15B68;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -15px;
+    padding-top: 12px;
+    background: white;
+    min-width: 180px;
+    box-shadow: 0 8px 25px #00000012;
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 30;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 13px 16px;
+    transition: 0.2s;
+}
+
+.dropdown-content a:hover {
+    background: var(--beige);
+    color: var(--burgundy);
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+.nav-project {
+    background: var(--burgundy);
+    color: white;
+    padding: 13px 27px;
+    border-radius: 30px;
+}
+
+nav .nav-project:hover {
+    background: var(--dark-burgundy);
+    color: white;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero {
+    padding: 30px 7%;
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    background: var(--beige);
+    min-height: 470px;
+    overflow: hidden;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 520px;
+}
+
+.subtitle {
+    color: #A16A6D;
+    letter-spacing: 2.5px;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 49px;
+    line-height: 1.13;
+    margin-bottom: 22px;
+    color: var(--dark-burgundy);
+}
+
+.hero-content > p:not(.subtitle) {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 28px;
+    max-width: 430px;
+}
+
+.hero-image {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 180px 0 0 0;
+    display: block;
+    border: 1px solid #B68A85;
+    padding: 5px;
+}
+
+/* КНОПКИ */
+
+.btn {
+    display: inline-block;
+    background: var(--burgundy);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--dark-burgundy);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    display: inline-block;
+    color: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    padding: 12px 23px;
+    border-radius: 30px;
+    margin-left: 10px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: var(--burgundy);
+    color: white;
+}
+
+/* КАТЕГОРИИ */
+
+.section {
+    padding: 48px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+    color: var(--dark-burgundy);
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.categories-bg {
+    background-color: #722B3A;
+    width: 100%;
+}
+
+.categories-bg .section-heading h2 {
+    color: #FAF8F5;
+}
+
+.categories-bg .section-heading > p:last-child,
+.categories-bg .subtitle {
+    color: #E9D9D3;
+}
+
+.category-card {
+    background: var(--beige);
+    padding: 9px 9px 17px;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s;
+    display: block;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #00000012;
+}
+
+.category-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 13px;
+    display: block;
+}
+
+.category-card h3 {
+    font-size: 18px;
+    margin: 15px 7px 6px;
+    color: var(--dark-burgundy);
+}
+
+
+.category-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 7px;
+    line-height: 1.5;
+}
+
+/* НИЖНИЙ БЛОК */
+
+.bottom-banner {
+    background: var(--beige);
+    text-align: center;
+    padding: 38px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bottom-banner::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 100px;
+    background: #E9D9D3;
+    border-radius: 50%;
+    left: -70px;
+    top: -45px;
+}
+
+.bottom-banner::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 120px;
+    background: var(--burgundy);
+    border-radius: 100% 0 0 0;
+    right: -80px;
+    bottom: -65px;
+}
+
+.bottom-banner .subtitle,
+.bottom-banner h2,
+.bottom-banner .btn {
+    position: relative;
+    z-index: 1;
+}
+
+.bottom-banner h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: var(--dark-burgundy);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ЗАГОЛОВКИ ВНУТРЕННИХ СТРАНИЦ */
+
+.page-title {
+    text-align: center;
+    padding: 38px 20px 25px;
+    background-color: #722B3A;
+}
+
+.page-title h1 {
+    font-size: 40px;
+    color: #E9D9D3;
+}
+
+.page-title p {
+    color: #ddd0c9;
+    margin-top: 12px;
+}
+
+/* КАРТОЧКИ УСЛУГ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 20px 7% 70px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    padding-bottom: 22px;
+    box-shadow: 0 5px 20px #00000008;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #00000012;
+}
+
+.service-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.service-card h3 {
+    font-size: 22px;
+    margin: 18px;
+}
+
+.service-card p {
+    color: var(--muted);
+    margin: 0 18px 12px;
+    line-height: 1.5;
+}
+
+.price {
+    color: var(--burgundy);
+    font-weight: bold;
+    margin: 0 18px;
+}
+
+/* КНОПКА НАЗАД */
+
+.back-link {
+    display: inline-block;
+    margin: 25px 7% 0;
+    color: var(--burgundy);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: var(--rose);
+    transform: translateX(-3px);
+}
+
+/* ТЕКСТОВЫЕ СТРАНИЦЫ */
+
+.content {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px 25px 45px;
+    line-height: 1.8;
+}
+
+.content h2 {
+    margin: 25px 0 12px;
+    color: var(--dark-burgundy);
+}
+
+.content img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+/* ФОРМЫ */
+
+.form-card {
+    max-width: 650px;
+    margin: 20px auto 70px;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #0000000a;
+}
+
+.form-card label {
+    display: block;
+    margin: 18px 0 8px;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd0c9;
+    border-radius: 7px;
+    font-size: 15px;
+    background: #fff;
+}
+
+.form-card button {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 25px;
+}
+
+.step-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.project-info {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.project-info p {
+    margin: 10px 0;
+}
+
+/* АДАПТАЦИЯ */
+
+@media (max-width: 1000px) {
+    .header {
+        padding: 15px 4%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .category-card img {
+        height: 170px;
+    }
+}
+
+@media (max-width: 800px) {
+    .header {
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 35px 6%;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 280px;
+        border-radius: 100px 0 0 0;
+    }
+
+    .category-grid,
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .logo {
+        font-size: 29px;
+    }
+
+    .logo-star {
+        font-size: 40px;
+    }
+
+    nav {
+        font-size: 12px;
+        gap: 12px;
+    }
+
+    .category-grid,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card img {
+        height: 190px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .form-card {
+        margin: 20px 15px 50px;
+        padding: 22px;
+    }
+
+    .btn-outline {
+        margin: 10px 0 0;
+    }
+}
+/* Единое оформление и читаемость */
+body { font-size: 17px; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+.logo { font-size: 42px; }
+.logo-caption { font-size: 11px; }
+nav { font-size: 16px; gap: 20px; flex-wrap: wrap; }
+.subtitle { font-size: 13px; }
+.hero-content > p:not(.subtitle), .section-heading > p:last-child, .category-card p { font-size: 16px; }
+.btn, .btn-outline, .back-link { font-size: 16px; }
+.btn, .btn-outline { margin-top: 12px; }
+.form-card { width: calc(100% - 30px); }
+.form-card input, .form-card select, .form-card textarea { font: inherit; }
+.step-links { gap: 18px; align-items: center; flex-wrap: wrap; }
+.step-links .btn, .step-links button { margin: 0; font-size: 16px; }
+.back-button { border: 1px solid var(--burgundy); border-radius: 30px; padding: 12px 24px; color: var(--burgundy); }
+.back-button:hover { background: var(--beige); }
+.site-footer { margin-top: auto; background: var(--burgundy); color: var(--cream); padding: 30px 20px; font-size: 16px; }
+.footer-logo { font: 36px Georgia, serif; }
+.site-footer p { margin-top: 8px; }
+.other-service { padding: 20px; }
+/* Этапы на одной странице: переходы по якорям */
+.wizard-step { display: none; }
+.wizard-step:first-child, .wizard-step:target { display: block; }
+.wizard:has(.wizard-step:target) .wizard-step:not(:target) { display: none; }
+/* Браузер проверяет обязательные поля при нажатии кнопки */
+.next-link { display: none; }
+.form-card:valid .next-link { display: inline-block; }
+.form-card:valid .check-button { display: none; }
+.event-preview { display: none; }
+.wizard:has(#event option[value="birthday"]:checked) .preview-birthday { display: block; }
+.wizard:has(#event option[value="wedding"]:checked) .preview-wedding { display: block; }
+.wizard:has(#event option[value="graduation"]:checked) .preview-graduation { display: block; }
+.wizard:has(#event option[value="corporate"]:checked) .preview-corporate { display: block; }
+.wizard:has(#event option[value="other"]:checked) .preview-other { display: block; }
+
+.service-gallery { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 0 20px; }
+.gallery-card { flex: 0 0 min(280px, 85%); scroll-snap-align: start; background: var(--beige); border-radius: 12px; padding: 12px; }
+.content .gallery-card img { height: 180px; margin: 0 0 12px; }
+@media (max-width: 1000px) { .header { flex-wrap: wrap; justify-content: center; } }
+@media (max-width: 500px) { .logo { font-size: 36px; } nav { font-size: 15px; } }
+
+/* Фирменный знак и итоговые данные */
+.brand-mark { width: 64px; height: 64px; object-fit: contain; border-radius: 8px; }
+.footer-logo { display: inline-flex; align-items: center; gap: 12px; }
+.footer-logo .brand-mark { width: 54px; height: 54px; }
+.field-hint { font-size: 15px; color: #827B77; margin-top: 8px; }
+.form-card input:user-invalid { border-color: #a52a38; }
+/* На итоговом экране показываем те же поля, а не копии значений. */
+.wizard:has(#step5:target) { display: flex; flex-direction: column; }
+.wizard:has(#step5:target) #step5 { display: contents; }
+.wizard:has(#step5:target) #step5 > .page-title { order: 0; }
+.wizard:has(#step5:target) .result-intro { order: 1; width: 100%; padding-bottom: 0; }
+.wizard:has(#step5:target) .wizard-step:not(#step5) { display: block; order: 2; }
+.wizard:has(#step5:target) .wizard-step:not(#step5) > .page-title,
+.wizard:has(#step5:target) .wizard-step:not(#step5) .step-links { display: none; }
+.wizard:has(#step5:target) .form-card { margin: 8px auto; }
+.wizard:has(#step5:target) .result-services { order: 3; width: 100%; }
+footer .brand-mark {
+    display: none;
+}
+/* ==========================================
+   PLANORA — PREMIUM RESULT PAGE
+========================================== */
+
+#step5 {
+    background: #F7F2ED;
+    padding-bottom: 60px;
+}
+
+/* ЗАГОЛОВОК */
+
+#step5 .page-title {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 20px 75px;
+    background:
+        radial-gradient(circle at 15% 20%, #96515B 0, transparent 25%),
+        radial-gradient(circle at 85% 80%, #54202C 0, transparent 30%),
+        #722B3A;
+    border-bottom: 5px solid #C9A17B;
+}
+
+#step5 .page-title::before {
+    content: "✦";
+    position: absolute;
+    top: 20px;
+    right: 15%;
+    color: #D8B58F;
+    font-size: 75px;
+    opacity: 0.8;
+}
+
+#step5 .page-title::after {
+    content: "✧";
+    position: absolute;
+    bottom: 15px;
+    left: 12%;
+    color: #D8B58F;
+    font-size: 55px;
+}
+
+#step5 .page-title .subtitle {
+    color: #D9B894;
+    letter-spacing: 5px;
+    font-size: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+#step5 .page-title h1 {
+    color: #FAF8F5;
+    font-size: 48px;
+    margin: 15px 0;
+    position: relative;
+    z-index: 1;
+}
+
+#step5 .page-title > p:last-child {
+    color: #E8D8D0;
+    font-size: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ОБЩЕЕ РАСПОЛОЖЕНИЕ */
+
+#step5 .content {
+    max-width: 1150px;
+    padding: 45px 25px 15px;
+}
+
+#step5 .result-intro {
+    padding-top: 45px;
+}
+
+#step5 .result-services {
+    padding-top: 15px;
+}
+
+/* ОСНОВНЫЕ КАРТОЧКИ */
+
+#step5 .project-info {
+    background: #FFFEFC;
+    border: 1px solid #E8D9CC;
+    border-radius: 22px;
+    padding: 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 35px #54202C0D;
+    position: relative;
+}
+
+/* ДЕКОРАТИВНАЯ ЛИНИЯ */
+
+#step5 .project-info::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: #C9A17B;
+    margin-top: 22px;
+    border-radius: 5px;
+}
+
+/* ЗАГОЛОВКИ КАРТОЧЕК */
+
+#step5 .project-info h2 {
+    color: #722B3A;
+    font-size: 30px;
+    margin: 0 0 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #EADFD5;
+}
+
+#step5 .project-info > p {
+    color: #827B77;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ФОТОГРАФИЯ МЕРОПРИЯТИЯ */
+
+#step5 .event-preview {
+    background: #F5EDE7;
+    padding: 12px;
+    border: 1px solid #E5D2C2;
+    border-radius: 18px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+#step5 .event-preview img {
+    width: 100%;
+    height: 350px;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0;
+    transition: 0.5s;
+}
+
+#step5 .event-preview:hover img {
+    transform: scale(1.015);
+}
+
+#step5 .event-preview h3 {
+    font-size: 26px;
+    color: #722B3A;
+    padding: 15px 12px 5px;
+    margin: 0;
+}
+
+/* ТЕКСТ ПОД ФОТО */
+
+#step5 .project-info > p {
+    margin-top: 18px;
+}
+
+/* ГАЛЕРЕЯ УСЛУГ */
+
+#step5 .service-gallery {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 15px 5px 25px;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #B68A85 #F0E6E0;
+    scrollbar-width: thin;
+}
+
+#step5 .gallery-card {
+    flex: 0 0 245px;
+    background: #F8F2EC;
+    border: 1px solid #E7D8CB;
+    border-radius: 18px;
+    padding: 12px;
+    scroll-snap-align: start;
+    transition: 0.35s;
+}
+
+#step5 .gallery-card:hover {
+    transform: translateY(-8px);
+    background: white;
+    border-color: #C9A17B;
+    box-shadow: 0 15px 30px #54202C18;
+}
+
+#step5 .content .gallery-card img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    margin: 0 0 15px;
+}
+
+#step5 .gallery-card h3 {
+    color: #54202C;
+    font-size: 21px;
+    margin: 5px 7px;
+}
+
+#step5 .gallery-card p {
+    color: #A16A6D;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 7px;
+}
+
+/* ТЕКСТ ПРО ЛИСТАНИЕ */
+
+#step5 .result-services .project-info > p:first-of-type {
+    color: #A16A6D;
+    font-size: 14px;
+}
+
+/* БЛОК ИТОГОВОЙ СТОИМОСТИ */
+
+#step5 .result-services .project-info > h2:last-of-type {
+    background: linear-gradient(120deg, #722B3A, #54202C);
+    color: #FAF8F5;
+    border: 1px solid #C9A17B;
+    border-radius: 16px;
+    padding: 27px 20px;
+    text-align: center;
+    font-size: 27px;
+    line-height: 1.4;
+    margin: 30px 0 0;
+    box-shadow: 0 8px 20px #54202C20;
+}
+
+/* КНОПКИ */
+
+#step5 .step-links {
+    justify-content: center;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+#step5 .step-links .btn {
+    padding: 15px 35px;
+    background: #722B3A;
+    border: 1px solid #722B3A;
+    transition: 0.3s;
+}
+
+#step5 .step-links .btn:hover {
+    background: #54202C;
+    transform: translateY(-3px);
+}
+
+#step5 .step-links .back-button {
+    padding: 14px 30px;
+    border: 1px solid #C9A17B;
+    color: #722B3A;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+#step5 .step-links .back-button:hover {
+    background: #F0E6E0;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 700px) {
+
+    #step5 .page-title {
+        padding: 65px 18px;
+    }
+
+    #step5 .page-title h1 {
+        font-size: 34px;
+    }
+
+    #step5 .page-title::before {
+        font-size: 45px;
+        right: 7%;
+    }
+
+    #step5 .content {
+        padding: 25px 15px 10px;
+    }
+
+    #step5 .project-info {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    #step5 .project-info h2 {
+        font-size: 24px;
+    }
+
+    #step5 .event-preview img {
+        height: 230px;
+    }
+
+    #step5 .event-preview h3 {
+        font-size: 22px;
+    }
+
+    #step5 .gallery-card {
+        flex-basis: 225px;
+    }
+
+    #step5 .result-services .project-info > h2:last-of-type {
+        font-size: 21px;
+    }
+
+    #step5 .step-links {
+        flex-wrap: wrap;
+    }
+}
+/* ======================================
+   PLANORA — ПРАВИЛЬНОЕ РАСПОЛОЖЕНИЕ ШАГА 5
+====================================== */
+
+.wizard:has(#step5:target) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 25px;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0 30px 50px;
+    align-items: start;
+}
+
+/* Сохраняем содержимое пятого шага */
+
+.wizard:has(#step5:target) #step5 {
+    display: contents;
+}
+
+/* Заголовок на всю ширину */
+
+.wizard:has(#step5:target) #step5 > .page-title {
+    display: block;
+    grid-column: 1 / -1;
+    order: 0;
+    margin: 0 -30px;
+}
+
+/* Карточка мероприятия */
+
+.wizard:has(#step5:target) .result-intro {
+    display: block;
+    grid-column: 1 / -1;
+    order: 1;
+    width: 100%;
+    max-width: 100%;
+    padding: 35px 0 15px;
+    margin: 0;
+}
+
+/* Возвращаем ВСЕ предыдущие формы */
+
+.wizard:has(#step5:target) .wizard-step:not(#step5) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* Убираем повторные заголовки шагов */
+
+.wizard:has(#step5:target) .wizard-step:not(#step5) > .page-title {
+    display: none;
+}
+
+/* Скрываем кнопки перехода между шагами */
+
+.wizard:has(#step5:target) .wizard-step:not(#step5) .step-links {
+    display: none;
+}
+
+/* Шаг 1 — данные мероприятия */
+
+.wizard:has(#step5:target) #step1 {
+    grid-column: 1 / -1;
+    order: 2;
+}
+
+/* Шаг 2 — бюджет */
+
+.wizard:has(#step5:target) #step2 {
+    grid-column: 1;
+    order: 3;
+}
+
+/* Шаг 3 — стиль */
+
+.wizard:has(#step5:target) #step3 {
+    grid-column: 2;
+    order: 4;
+}
+
+/* Шаг 4 — пожелания */
+
+.wizard:has(#step5:target) #step4 {
+    grid-column: 1 / -1;
+    order: 5;
+}
+
+/* Оформление форм с данными */
+
+.wizard:has(#step5:target) .form-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 12px 0 25px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #E5D2C2;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #54202C0D;
+}
+
+/* Заголовки полей */
+
+.wizard:has(#step5:target) .form-card label {
+    color: #722B3A;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Поля ввода */
+
+.wizard:has(#step5:target) .form-card input,
+.wizard:has(#step5:target) .form-card select,
+.wizard:has(#step5:target) .form-card textarea {
+    border: 1px solid #E5D2C2;
+    background: #FAF8F5;
+    border-radius: 9px;
+    padding: 14px;
+    width: 100%;
+}
+
+/* Услуги на всю ширину */
+
+.wizard:has(#step5:target) .result-services {
+    grid-column: 1 / -1;
+    order: 6;
+    width: 100%;
+    max-width: 100%;
+    padding: 15px 0 30px;
+    margin: 0;
+}
+
+/* Адаптация */
+
+@media (max-width: 700px) {
+
+    .wizard:has(#step5:target) {
+        display: block;
+        padding: 0 15px 30px;
+    }
+
+    .wizard:has(#step5:target) #step5 > .page-title {
+        margin: 0 -15px;
+    }
+
+    .wizard:has(#step5:target) .form-card {
+        padding: 20px;
+    }
+
+    .wizard:has(#step5:target) .result-intro,
+    .wizard:has(#step5:target) .result-services {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
